@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores para Ti 🌻</title>
+    <style>
+        :root {
+            --ws-green: #dcf8c6;
+            --ws-dark-green: #075e54;
+            --bg-color: #f0f2f5;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        .whatsapp-bubble {
+            background-color: var(--ws-green);
+            padding: 10px 15px;
+            border-radius: 10px;
+            position: relative;
+            max-width: 85%;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            align-self: flex-start;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .whatsapp-bubble::after {
+            content: "";
+            position: absolute;
+            left: -10px;
+            top: 0;
+            border-style: solid;
+            border-width: 0 15px 15px 0;
+            border-color: transparent var(--ws-green) transparent transparent;
+        }
+
+        .wa-text { margin: 0; font-size: 15px; color: #303030; }
+        .wa-time { font-size: 11px; color: rgba(0,0,0,0.45); text-align: right; margin-top: 5px; }
+
+        .tree-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .trunk {
+            width: 14px;
+            height: 100px;
+            background: #5d4037;
+            border-radius: 4px;
+            z-index: 1;
+        }
+
+        .flowers-heart {
+            position: absolute;
+            bottom: 90px;
+            width: 240px;
+            height: 200px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: bloom 3s ease-in-out forwards;
+        }
+
+        .flower {
+            width: 14px;
+            height: 14px;
+            background: #ffeb3b;
+            border-radius: 50%;
+            margin: 1px;
+            box-shadow: 0 0 5px #fbc02d;
+            animation: sway 3s infinite ease-in-out;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            margin-top: 20px;
+            border-bottom: 4px solid #fbc02d;
+        }
+
+        #countdown {
+            font-size: 1.2rem;
+            color: #d32f2f;
+            font-weight: bold;
+            margin-top: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bloom { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes sway { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="whatsapp-bubble">
+        <p class="wa-text">Flores para ti 🌻❤️.html</p>
+        <div class="wa-time">00:20 AM ✓✓</div>
+    </div>
+
+    <div class="tree-container">
+        <div class="trunk"></div>
+        <div id="garden" class="flowers-heart"></div>
+    </div>
+
+    <div class="card">
+        <h3 style="color: #5d4037; margin: 0;">Para mi persona favorita</h3>
+        <p style="font-style: italic; color: #757575; margin: 10px 0;">"Desde aquel 20 de julio, todo es más bonito."</p>
+        <div id="countdown">Cargando nuestro tiempo...</div>
+    </div>
+
+    <script>
+        // Generar 130 flores amarillas
+        const garden = document.getElementById('garden');
+        for (let i = 0; i < 130; i++) {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.style.animationDelay = ${Math.random() * 2}s;
+            garden.appendChild(flower);
+        }
+
+        // FECHA EXACTA: 20 de Julio de 2025, 00:20
+        // Nota: Mes 6 es Julio en JavaScript
+        const startDate = new Date(2025, 6, 20, 0, 20, 0);
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / 1000 / 60) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('countdown').innerHTML = 
+                ${days}d ${hours}h ${mins}m ${secs}s;
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
